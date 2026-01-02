@@ -1,0 +1,159 @@
+jl@MacBook-Pro-JL Downloads % python3 garch_analysis.py                
+================================================================================
+GARCH MODEL ANALYSIS - THESIS REPLICATION
+================================================================================
+Start time: 2025-12-25 18:14:20
+
+
+================================================================================
+1. LOADING DATA
+================================================================================
+Loaded pre-split data:
+  Estimation: 2770 obs (2001-01-05 00:00:00 to 2012-01-10 00:00:00)
+  Forecasting: 1000 obs (2012-01-11 00:00:00 to 2015-12-31 00:00:00)
+
+================================================================================
+2. EXPLORATORY DATA ANALYSIS
+================================================================================
+
+Calculating summary statistics...
+                  Mean  Variance   Std Dev  Skewness   Kurtosis       Min       Max       N
+SP500_Return -0.000011  0.000191  0.013807 -0.181847   7.657985 -0.094695  0.109572  2770.0
+MS_Return    -0.000462  0.001312  0.036221  1.465566  43.711052 -0.299658  0.625850  2770.0
+Saved: thesis_outputs/table_4_1_summary_statistics.csv and thesis_outputs/table_4_1_summary_statistics.xlsx
+
+================================================================================
+3. STATISTICAL TESTS
+================================================================================
+
+Augmented Dickey-Fuller Tests:
+  SP500_Return: ADF=-12.6007, p-value=0.0000, Stationary=True
+  MS_Return: ADF=-10.7162, p-value=0.0000, Stationary=True
+Saved: thesis_outputs/adf_stationarity_tests.csv and thesis_outputs/adf_stationarity_tests.xlsx
+
+Ljung-Box Tests (Returns):
+  SP500_Return: LB=43.4064, p-value=0.0000
+  MS_Return: LB=59.5579, p-value=0.0000
+
+Ljung-Box Tests (Squared Returns):
+  SP500_Return^2: LB=1735.3009, p-value=0.0000
+  MS_Return^2: LB=603.8355, p-value=0.0000
+Saved: thesis_outputs/ljungbox_autocorrelation_tests.csv and thesis_outputs/ljungbox_autocorrelation_tests.xlsx
+
+================================================================================
+4. GENERATING PLOTS
+================================================================================
+Saved: thesis_outputs/figure_4_1_prices.jpg
+Saved: thesis_outputs/figure_4_2_returns.jpg
+Saved: thesis_outputs/figure_4_3_acf_returns.jpg
+Saved: thesis_outputs/figure_4_4_acf_squared.jpg
+Saved: thesis_outputs/figure_4_5_qq_normal.jpg
+
+================================================================================
+5. GARCH MODEL ESTIMATION
+================================================================================
+
+Estimating GARCH(1,1) for SP500_Return...
+
+GARCH(1,1) Model Fitted: SP500_Return
+  AIC: 8204.3924
+  BIC: 8234.0254
+  Log-Likelihood: -4097.1962
+  ω (omega): 0.009319
+  α (alpha): 0.083005
+  β (beta): 0.913908
+  ν (nu/df): 8.34
+  Persistence: 0.9969
+  Half-life: 224.2 days
+
+Estimating GARCH(1,1) for MS_Return...
+
+GARCH(1,1) Model Fitted: MS_Return
+  AIC: 12627.9351
+  BIC: 12657.5681
+  Log-Likelihood: -6308.9676
+  ω (omega): 0.036277
+  α (alpha): 0.075938
+  β (beta): 0.922302
+  ν (nu/df): 6.75
+  Persistence: 0.9982
+  Half-life: 393.3 days
+Saved: thesis_outputs/table_4_2_garch_parameters.csv and thesis_outputs/table_4_2_garch_parameters.xlsx
+Saved: thesis_outputs/figure_4_6_qq_t_dist.jpg
+
+================================================================================
+6. VAR FORECASTING (Rolling Window)
+================================================================================
+
+Forecasting VaR for SP500_Return...
+  Re-estimation interval: 20 days
+  Confidence level: 95.0%
+  Total forecasts: 1000
+  Violations: 44
+  Violation rate: 0.0440
+Saved: thesis_outputs/var_forecasts_sp500_return.csv and thesis_outputs/var_forecasts_sp500_return.xlsx
+
+Forecasting VaR for MS_Return...
+  Re-estimation interval: 20 days
+  Confidence level: 95.0%
+  Total forecasts: 1000
+  Violations: 29
+  Violation rate: 0.0290
+Saved: thesis_outputs/var_forecasts_ms_return.csv and thesis_outputs/var_forecasts_ms_return.xlsx
+
+================================================================================
+7. VAR BACKTESTING
+================================================================================
+
+Backtesting VaR for SP500_Return...
+
+  Kupiec Test:
+    LR Statistic: 0.7885
+    p-value: 0.3746
+    Reject H0: False
+
+  Christoffersen Test:
+    LR_CC Statistic: 1.3416
+    p-value: 0.5113
+    Reject H0: False
+
+Backtesting VaR for MS_Return...
+
+  Kupiec Test:
+    LR Statistic: 10.8667
+    p-value: 0.0010
+    Reject H0: True
+
+  Christoffersen Test:
+    LR_CC Statistic: 17.7651
+    p-value: 0.0001
+    Reject H0: True
+Saved: thesis_outputs/var_backtest_results.csv and thesis_outputs/var_backtest_results.xlsx
+
+================================================================================
+8. ANALYSIS COMPLETE
+================================================================================
+
+All outputs saved to: thesis_outputs/
+
+Generated files:
+  Tables (CSV + XLSX):
+    - table_4_1_summary_statistics
+    - table_4_2_garch_parameters
+    - adf_stationarity_tests
+    - ljungbox_autocorrelation_tests
+    - var_forecasts_sp500_return
+    - var_forecasts_ms_return
+    - var_backtest_results
+
+  Figures (JPG):
+    - figure_4_1_prices.jpg
+    - figure_4_2_returns.jpg
+    - figure_4_3_acf_returns.jpg
+    - figure_4_4_acf_squared.jpg
+    - figure_4_5_qq_normal.jpg
+    - figure_4_6_qq_t_dist.jpg
+
+End time: 2025-12-25 18:14:25
+================================================================================
+jl@MacBook-Pro-JL Downloads % 

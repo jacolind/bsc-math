@@ -1,0 +1,42 @@
+================================================================================
+GARCH(1,1)-t MODEL SUMMARY REPORT
+================================================================================
+Generated: 2025-12-25 19:33:55
+
+DATA PERIODS
+--------------------------------------------------------------------------------
+Estimation:  2001-01-03 to 2012-01-10 (n=2772)
+Forecasting: 2012-01-11 to 2015-12-31 (n=1000)
+
+GARCH(1,1) PARAMETER ESTIMATES
+--------------------------------------------------------------------------------
+SP500_Return:
+  ω=0.009523  α=0.0830  β=0.9135  ν=8.20
+  Persistence: 0.9965  Half-life: 199.0 days
+MS_Return:
+  ω=0.037308  α=0.0747  β=0.9229  ν=6.63
+  Persistence: 0.9976  Half-life: 293.2 days
+
+VAR BACKTEST RESULTS (95% Confidence)
+--------------------------------------------------------------------------------
+SP500_Return:
+  Violations: 43/1000 (4.30%) [Expected: 5.0%]
+  Kupiec Test:        LR= 1.081  p=0.2985  [PASS]
+  Christoffersen Test: LR= 1.746  p=0.4176  [PASS]
+
+MS_Return:
+  Violations: 29/1000 (2.90%) [Expected: 5.0%]
+  Kupiec Test:        LR=10.867  p=0.0010  [FAIL]
+  Christoffersen Test: LR=17.765  p=0.0001  [FAIL]
+
+INTERPRETATION
+--------------------------------------------------------------------------------
+SP500_Return: ADEQUATE: Model passes both unconditional and conditional coverage.
+MS_Return: INADEQUATE: Model fails both coverage tests.
+
+================================================================================
+Notes:
+- Kupiec tests if VaR violations occur at expected frequency
+- Christoffersen tests if violations are independent (no clustering)
+- PASS requires p-value > 0.05 (fail to reject H0)
+================================================================================
